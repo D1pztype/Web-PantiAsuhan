@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panti Asuhan Maranatha</title>
+  <link rel="stylesheet" href="styles.css?v=20261203b" />
+</head>
+<body>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="toast-notification">Data berhasil disimpan!</div>
+
+  <!-- =====================================================================
+       1. HALAMAN BERANDA PUBLIK
+       ===================================================================== -->
+  <div id="view-home" class="view-section active">
+    <div class="home-wrapper">
+      <header class="main-header">
+        <div class="main-header-inner">
+          <a href="#beranda" class="brand-logo-link" onclick="switchMainView('view-home'); return false;" aria-label="Beranda Panti Asuhan Maranatha">
+            <div class="brand-logo-box">MA</div>
+            <div class="brand-logo-text">
+              Panti Asuhan Maranatha
+              <small>Magetan</small>
+            </div>
+          </a>
+          <nav class="main-nav" aria-label="Menu Utama">
+            <a href="#beranda" class="active">Beranda</a>
+            <a href="#tentang">Tentang Kami</a>
+            <a href="#kabar">Kabar Kegiatan</a>
+            <a href="#kontak">Kontak</a>
+          </nav>
+          <div class="header-ctas">
+            <button type="button" class="btn-portal-sim" onclick="enterPortalSim()">
+              <img src="assets/02cf7.svg" width="14" height="14" alt="" />
+              <span>PORTAL SIM</span>
+            </button>
+            <button type="button" class="btn-salurkan-donasi" onclick="switchMainView('view-donasi')">
+              <span>Salurkan Donasi</span>
+              <img src="assets/a62f4.svg" width="16" height="16" alt="" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section id="beranda" class="home-hero">
+        <h1 class="home-hero-title">
+          Merawat dengan Kasih, Mendidik<br />
+          dengan Tulus, <span class="gold-italic">Membangun Masa</span><br />
+          <span class="gold-italic">Depan.</span>
+        </h1>
+        <p class="home-hero-sub">
+          Lembaga pengasuhan, pendidikan formal, pembinaan karakter &amp; bakat, serta pemberdayaan kemandirian anak yatim piatu dan anak kurang mampu di Kabupaten Magetan secara profesional dan transparan.
+        </p>
+        <div class="home-hero-banner" role="img" aria-label="Banner Utama Panti Asuhan Maranatha">
+          <span class="home-hero-banner-tag">YAYASAN PANTI ASUHAN MARANATHA</span>
+          <h2>Bersama Mengantarkan Anak Asuh Menuju Kemandirian</h2>
+          <p>Setiap kontribusi donasi tercatat secara transparan melalui Portal Sistem Informasi Manajemen (SIM) yang terintegrasi dengan laporan tumbuh kembang, pendidikan, dan tracer study alumni.</p>
+        </div>
+      </section>
+
+      <section id="tentang" class="home-narrative">
+        <div class="section-eyebrow">TENTANG KAMI</div>
+        <h2 class="home-narrative-title">Rumah tumbuh yang menjaga harapan.</h2>
+        <div class="home-narrative-grid">
+          <p class="home-narrative-text">
+            Panti Asuhan Maranatha berkomitmen mendampingi anak asuh mulai dari jenjang SD, SMP, hingga SMA/SMK. Selain pemenuhan kebutuhan dasar dan kesehatan berkala bersama Puskesmas, kami membina karakter, kedisiplinan asrama, prestasi akademik, dan kesiapan karier atau studi lanjut bagi para alumni.
+          </p>
+          <div class="home-narrative-img">
+            <div>
+              <span class="section-eyebrow" style="color:#7a1215;">DAMPAK NYATA</span>
+              <strong id="home-stat-anak" style="display:block;margin-top:8px;">4+ Anak</strong>
+            </div>
+            <span>Terdata aktif dalam Buku Induk Digital dan dipantau perkembangan kesehatan serta pendidikannya secara berkala.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="kabar" class="home-news">
+        <div class="home-news-eyebrow">BERITA &amp; KEGIATAN</div>
+        <div class="home-news-header-row">
+          <h2 class="home-news-title">Kabar dari Panti Asuhan Maranatha</h2>
+          <a href="#kabar" class="home-news-more" onclick="switchMainView('view-donasi'); return false;">
+            <span>Ikut Berdonasi</span>
+            <img src="assets/d1f67.svg" width="12" height="5" alt="" />
+          </a>
+        </div>
+        <div id="home-news-list" class="home-news-list">
+          <div class="home-news-card">
+            <div>
+              <span class="section-eyebrow" style="color:#967232;">PEMERIKSAAN KESEHATAN &amp; PEMBINAAN</span>
+              <h3 style="margin-top:10px;">Pemeriksaan Berkala Puskesmas &amp; Evaluasi Semester Anak Asuh</h3>
+              <p>
+                Seluruh anak asuh asrama mengikuti pengukuran antropometri, pemeriksaan kesehatan gigi, visus mata, serta pencatatan capaian nilai rapor dan kegiatan ekstrakurikuler. Hasil pemeriksaan dicatat langsung ke dalam modul Rekam Jejak Perkembangan di Portal SIM.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-news-donasi-bar">
+          <span style="font-size:13px;color:#58413f;font-weight:700;">Total Dana Donasi Tercatat: <span id="home-stat-donasi" style="color:#7a1215;">Rp 0</span></span>
+          <button type="button" class="btn-salurkan-donasi" onclick="switchMainView('view-donasi')">Salurkan Donasi Sekarang</button>
+        </div>
+
+        <div id="home-gallery-section" class="home-gallery-section">
+          <div class="home-news-eyebrow" style="margin-top:42px;">DOKUMENTASI KEGIATAN</div>
+          <h3 class="home-gallery-title">Galeri Foto Panti Asuhan Maranatha</h3>
+          <div id="home-gallery-grid" class="home-gallery-grid"></div>
+        </div>
+      </section>
+
+      <footer id="kontak" class="site-footer">
+        <div class="site-footer-inner">
+          <div class="footer-left">
+            <div class="brand-logo-link">
+              <div class="brand-logo-box" style="background:#ffffff;color:#4a0408;">MA</div>
+              <div class="brand-logo-text" style="color:#ffffff;">
+                Panti Asuhan Maranatha
+                <small style="color:rgba(255,255,255,0.72);">Magetan, Jawa Timur</small>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Yayasan sosial dan pendidikan yang menyelenggarakan pengasuhan anak yatim piatu dan anak kurang mampu dengan tata kelola transparan, akuntabel, dan berorientasi masa depan.
+            </p>
+            <div class="footer-copyright">© 2026 Panti Asuhan Maranatha. Seluruh hak cipta dilindungi.</div>
+          </div>
+          <div class="footer-right">
+            <h4 class="footer-heading">KONTAK</h4>
+            <div class="footer-divider">
+              <img src="assets/ddaad.svg" width="232" height="1" alt="" />
+            </div>
+            <div class="footer-contact-list">
+              <div>Jl. Pancasila No.19, Kawedanan, Kecamatan Kawedanan, Kabupaten Magetan, Jawa Timur 63382</div>
+              <div>Telp / WA: +62 351 439320</div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. HALAMAN LOGIN & PENDAFTARAN AKUN PORTAL SIM
+       ===================================================================== -->
+  <div id="view-login" class="view-section cream-pattern-bg">
+    <div class="login-wrapper">
+      <div class="login-container">
+        <div class="login-left">
+          <div class="login-eyebrow">PORTAL INTERNAL</div>
+          <h1 class="login-main-heading">Panel Pengurus</h1>
+          <p class="login-left-desc">
+            Masuk menggunakan akun resmi pengurus Panti Asuhan Maranatha untuk mengelola Buku Induk Anak Asuh, Rekam Jejak Kesehatan &amp; Akademik, Tracer Study Alumni, serta Verifikasi Donasi &amp; Kwitansi.
+          </p>
+        </div>
+
+        <div class="login-card">
+          <div class="login-logo-badge">MARANATHA</div>
+          <div class="login-card-eyebrow">PORTAL SIM</div>
+          <h2 class="login-card-title" id="auth-card-title">Selamat Datang</h2>
+          <p class="login-card-subtitle" id="auth-card-subtitle">
+            Silakan masuk menggunakan username atau email pengurus yang terdaftar pada database PHP Portal SIM.
+          </p>
+
+          <div id="login-error-box" class="login-error-alert"></div>
+
+          <!-- FORM LOGIN ASLI -->
+          <form id="form-login-asli" class="login-form" onsubmit="handleLoginSubmit(event)">
+            <div class="login-field">
+              <label for="login-username">Username atau Email</label>
+              <input id="login-username" type="text" placeholder="Masukkan username atau email..." autocomplete="username" required />
+            </div>
+            <div class="login-field">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" placeholder="Masukkan password..." autocomplete="current-password" required />
+            </div>
+            <div class="login-remember-row">
+              <input id="login-remember" type="checkbox" checked />
+              <label for="login-remember">Ingat sesi login di perangkat ini</label>
+            </div>
+            <button type="submit" class="btn-login-submit">Masuk ke Panel Pengurus</button>
+          </form>
+
+          <div class="login-footer-links">
+            <a href="#lupa-password" onclick="showToast('Hubungi Ketua Pengurus (hesikel) untuk reset password akun.'); return false;">Lupa password?</a>
+            <button type="button" onclick="switchMainView('view-home')">Kembali ke website</button>
+          </div>
+
+          <div class="login-notice-card">
+            <img src="assets/35a3c.svg" width="16" height="16" alt="" />
+            <span>Area Internal — Autentikasi dilindungi sesi PHP dan enkripsi password database.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. HALAMAN FORM DONASI 4 TAHAP (TERINTEGRASI DENGAN DB DONASI)
+       ===================================================================== -->
+  <div id="view-donasi" class="view-section cream-pattern-bg">
+    <header class="main-header">
+      <div class="main-header-inner">
+        <a href="#beranda" class="brand-logo-link" onclick="switchMainView('view-home'); return false;">
+          <div class="brand-logo-box">MA</div>
+          <div class="brand-logo-text">
+            Panti Asuhan Maranatha
+            <small>Magetan</small>
+          </div>
+        </a>
+        <nav class="main-nav" aria-label="Menu Utama">
+          <a href="#beranda" onclick="switchMainView('view-home'); return false;">Beranda</a>
+          <a href="#tentang" onclick="switchMainView('view-home'); return false;">Tentang Kami</a>
+          <a href="#kabar" onclick="switchMainView('view-home'); return false;">Kabar Kegiatan</a>
+          <a href="#kontak" onclick="switchMainView('view-home'); return false;">Kontak</a>
+        </nav>
+        <div class="header-ctas">
+          <button type="button" class="btn-portal-sim" onclick="enterPortalSim()">
+            <img src="assets/02cf7.svg" width="14" height="14" alt="" />
+            <span>PORTAL SIM</span>
+          </button>
+          <button type="button" class="btn-salurkan-donasi" onclick="resetDonasiChoice()">
+            <span>Salurkan Donasi</span>
+            <img src="assets/a62f4.svg" width="16" height="16" alt="" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="donasi-page-body">
+      <div class="donasi-card">
+        <div class="donasi-eyebrow" id="donasi-card-eyebrow">Form Donasi</div>
+
+        <!-- PILIHAN JENIS DONASI: DANA vs BARANG -->
+        <div id="donasi-mode-choice" class="donasi-step-pane active">
+          <div class="donasi-heading-block">
+            <h2>Pilih Jenis Donasi</h2>
+            <p>Silakan pilih bentuk kontribusi yang ingin Anda salurkan untuk anak asuh Panti Asuhan Maranatha.</p>
+          </div>
+
+          <div class="donasi-choice-grid">
+            <button type="button" class="donasi-choice-card" onclick="selectDonationMode('dana')">
+              <div class="donasi-choice-icon">Rp</div>
+              <h3>Donasi Dana</h3>
+              <p>Penyaluran dana pendidikan, operasional, dan kesejahteraan melalui QRIS atau transfer bank.</p>
+              <span class="donasi-choice-cta">Pilih Donasi Dana →</span>
+            </button>
+
+            <button type="button" class="donasi-choice-card" onclick="selectDonationMode('barang')">
+              <div class="donasi-choice-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </div>
+              <h3>Donasi Barang</h3>
+              <p>Pengiriman sembako, perlengkapan sekolah, buku, atau pakaian layak pakai ke alamat panti asuhan.</p>
+              <span class="donasi-choice-cta">Pilih Donasi Barang →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ALUR DONASI DANA -->
+        <div id="donasi-dana-flow" style="display:none;flex-direction:column;gap:28px;">
+          <div class="donasi-stepper">
+            <div id="stepper-1" class="stepper-item active">
+              <div class="stepper-circle" id="stepper-circle-1">1</div>
+              <span class="stepper-label">Nominal</span>
+            </div>
+            <div id="stepper-2" class="stepper-item">
+              <div class="stepper-circle" id="stepper-circle-2">2</div>
+              <span class="stepper-label">Metode</span>
+            </div>
+            <div id="stepper-3" class="stepper-item">
+              <div class="stepper-circle" id="stepper-circle-3">3</div>
+              <span class="stepper-label">Rincian</span>
+            </div>
+          </div>
+
+          <!-- STEP 1: PILIH NOMINAL -->
+          <div id="donasi-step-1" class="donasi-step-pane active">
+            <div class="donasi-heading-block">
+              <h2>Masukkan Nominal</h2>
+              <p>Silahkan pilih atau masukkan nominal yang ingin anda donasikan.</p>
+            </div>
+
+          <div class="nominal-grid">
+            <button type="button" class="nominal-preset-btn selected" onclick="selectPresetNominal(50000, this)">
+              <span>Rp 50.000</span>
+            </button>
+            <button type="button" class="nominal-preset-btn" onclick="selectPresetNominal(100000, this)">
+              <span>Rp 100.000</span>
+            </button>
+            <button type="button" class="nominal-preset-btn" onclick="selectPresetNominal(150000, this)">
+              <span>Rp 150.000</span>
+            </button>
+            <button type="button" class="nominal-preset-btn" onclick="selectPresetNominal(200000, this)">
+              <span>Rp 200.000</span>
+            </button>
+          </div>
+
+          <div class="nominal-manual-box">
+            <label for="input-nominal-manual">Masukkan Nominal Manual</label>
+            <div class="nominal-input-wrap">
+              <span>Rp</span>
+              <input id="input-nominal-manual" type="number" value="50000" min="10000" step="5000" oninput="updateManualNominal(this.value)" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-donasi-cta" onclick="setDonasiStep(2)">Lanjutkan Pembayaran</button>
+          <button type="button" class="btn-donasi-back-link" onclick="resetDonasiChoice()">← Ganti Jenis Donasi</button>
+        </div>
+
+        <!-- STEP 2: METODE & DATA DONATUR -->
+        <div id="donasi-step-2" class="donasi-step-pane">
+          <div class="donasi-selected-banner">
+            <small>Nominal Donasi</small>
+            <strong id="display-nominal-step2">Rp 50.000</strong>
+          </div>
+
+          <div class="metode-grid">
+            <label class="metode-option">
+              <input type="radio" name="metode_bayar" value="QRIS" checked />
+              <span>QRIS</span>
+            </label>
+            <label class="metode-option">
+              <input type="radio" name="metode_bayar" value="Transfer BNI" />
+              <span>Transfer BNI</span>
+            </label>
+            <label class="metode-option">
+              <input type="radio" name="metode_bayar" value="Transfer Mandiri" />
+              <span>Transfer Mandiri</span>
+            </label>
+            <label class="metode-option">
+              <input type="radio" name="metode_bayar" value="Transfer BCA" />
+              <span>Transfer BCA</span>
+            </label>
+          </div>
+
+          <div class="donasi-form-fields">
+            <div class="field-group">
+              <label for="donatur-akad">Program Donasi</label>
+              <select id="donatur-akad">
+                <option value="Donasi Pendidikan">Donasi Pendidikan</option>
+                <option value="Donasi Kesejahteraan">Donasi Kesejahteraan</option>
+                <option value="Donasi Operasional">Donasi Operasional</option>
+                <option value="Donasi Pembangunan">Donasi Pembangunan</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="donatur-nama">Nama Lengkap</label>
+              <input id="donatur-nama" type="text" placeholder="Donatur Anonim" value="Budi Santoso" />
+            </div>
+            <div class="field-group">
+              <label for="donatur-telp">No Telepon</label>
+              <input id="donatur-telp" type="tel" placeholder="0812xxxxxxxx" value="081234567890" />
+            </div>
+            <div class="field-group">
+              <label for="donatur-email">Email</label>
+              <input id="donatur-email" type="email" placeholder="nama@email.com" value="budi@email.com" />
+            </div>
+            <div class="field-group">
+              <label for="donatur-pesan">Pesan / Dukungan</label>
+              <textarea id="donatur-pesan" rows="2" placeholder="Semoga bermanfaat untuk adik-adik panti...">Semoga bermanfaat untuk pendidikan adik-adik Panti Asuhan Maranatha.</textarea>
+            </div>
+          </div>
+
+          <button type="button" class="btn-donasi-cta" onclick="setDonasiStep(3)">Lanjutkan Pembayaran</button>
+        </div>
+
+        <!-- STEP 3: SCAN QRIS -->
+        <div id="donasi-step-3" class="donasi-step-pane">
+          <div class="qris-center-box">
+            <div class="qris-placeholder">
+              <svg width="160" height="160" viewBox="0 0 100 100" fill="none" aria-label="QR Code Pembayaran">
+                <rect x="5" y="5" width="30" height="30" stroke="#111" stroke-width="6" fill="none"/>
+                <rect x="14" y="14" width="12" height="12" fill="#111"/>
+                <rect x="65" y="5" width="30" height="30" stroke="#111" stroke-width="6" fill="none"/>
+                <rect x="74" y="14" width="12" height="12" fill="#111"/>
+                <rect x="5" y="65" width="30" height="30" stroke="#111" stroke-width="6" fill="none"/>
+                <rect x="14" y="74" width="12" height="12" fill="#111"/>
+                <rect x="45" y="12" width="10" height="10" fill="#990000"/>
+                <rect x="45" y="45" width="12" height="12" fill="#111"/>
+                <rect x="65" y="48" width="10" height="10" fill="#111"/>
+                <rect x="82" y="48" width="12" height="12" fill="#111"/>
+                <rect x="45" y="68" width="12" height="12" fill="#111"/>
+                <rect x="65" y="68" width="14" height="14" fill="#990000"/>
+                <rect x="84" y="82" width="12" height="12" fill="#111"/>
+              </svg>
+            </div>
+            <h3 style="font-size:28px;color:#0f2720;">Scan QR di atas!</h3>
+            <div class="qris-summary-box">
+              <div><strong>Nominal :</strong> <span id="qris-nominal">Rp 50.000</span></div>
+              <div><strong>Program :</strong> <span id="qris-akad">Donasi Pendidikan</span></div>
+              <div><strong>Metode :</strong> <span id="qris-metode">QRIS</span></div>
+              <div><strong>Status :</strong> <span style="color:#904d00;font-weight:700;">Menunggu Konfirmasi Pembayaran</span></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-donasi-cta" onclick="confirmDonationAndSave()">Sudah Bayar</button>
+        </div>
+
+        <!-- STEP 4: RINCIAN / TERIMA KASIH -->
+        <div id="donasi-step-4" class="donasi-step-pane">
+          <div class="donasi-heading-block">
+            <h2>Terima Kasih!</h2>
+            <p>Donasi Anda telah tersimpan ke database Portal SIM dan siap diverifikasi pengurus.</p>
+          </div>
+
+          <div class="qris-summary-box" style="margin:0 auto;">
+            <div><strong>No. Resi :</strong> <span id="rincian-resi" style="color:#7a1215;font-weight:700;">-</span></div>
+            <div><strong>Nominal :</strong> <span id="rincian-nominal">Rp 50.000</span></div>
+            <div><strong>Program :</strong> <span id="rincian-akad">Donasi Pendidikan</span></div>
+            <div><strong>Nama :</strong> <span id="rincian-nama">Budi Santoso</span></div>
+            <div><strong>No Telepon :</strong> <span id="rincian-telp">081234567890</span></div>
+            <div><strong>Email :</strong> <span id="rincian-email">budi@email.com</span></div>
+            <div><strong>Pesan :</strong> <span id="rincian-pesan">-</span></div>
+          </div>
+
+          <button type="button" class="btn-donasi-cta" onclick="switchMainView('view-home')">Kembali ke beranda</button>
+        </div>
+        </div>
+
+        <!-- ALUR DONASI BARANG -->
+        <div id="donasi-barang-flow" style="display:none;flex-direction:column;gap:24px;">
+          <!-- TAHAP 1: ALAMAT LENGKAP PANTI ASUHAN -->
+          <div id="donasi-barang-step-1" class="donasi-step-pane active">
+            <div class="donasi-heading-block">
+              <h2>Alamat Pengiriman Donasi Barang</h2>
+              <p>Silakan kirimkan paket donasi barang Anda ke alamat resmi Panti Asuhan Maranatha berikut ini:</p>
+            </div>
+
+            <div class="barang-address-card">
+              <div class="barang-address-badge">ALAMAT RESMI PANTI ASUHAN MARANATHA</div>
+              <h3>Panti Asuhan Maranatha Magetan</h3>
+              <p class="barang-address-main">
+                Jl. Pancasila No.19, Kawedanan, Kecamatan Kawedanan, Kabupaten Magetan, Jawa Timur 63382
+              </p>
+              <div class="barang-address-meta">
+                <div><strong>Penerima:</strong> Pengurus / Bagian Logistik Panti Asuhan Maranatha</div>
+                <div><strong>Telp / WhatsApp:</strong> +62 351 439320</div>
+                <div><strong>Jam Penerimaan Paket:</strong> Senin – Minggu, 08.00 – 17.00 WIB</div>
+              </div>
+              <div class="barang-address-note">
+                <strong>Kebutuhan yang Diterima:</strong> Sembako &amp; bahan pangan, buku pelajaran &amp; alat tulis, seragam/pakaian layak pakai, perlengkapan kesehatan, dan peralatan asrama.
+              </div>
+            </div>
+
+            <button type="button" class="btn-donasi-cta" onclick="setDonasiBarangStep(2)">Konfirmasi Donasi</button>
+            <button type="button" class="btn-donasi-back-link" onclick="resetDonasiChoice()">← Ganti Jenis Donasi</button>
+          </div>
+
+          <!-- TAHAP 2: FORM KONFIRMASI DONASI BARANG -->
+          <div id="donasi-barang-step-2" class="donasi-step-pane">
+            <div class="donasi-heading-block">
+              <h2>Konfirmasi Pengiriman Barang</h2>
+              <p>Lengkapi seluruh data pengiriman berikut beserta foto bukti barang atau resi pengiriman.</p>
+            </div>
+
+            <form id="form-donasi-barang" class="donasi-form-fields" onsubmit="submitDonasiBarang(event)">
+              <div class="field-group">
+                <label for="barang-nama-pengirim">Nama Pengirim <span style="color:#991b1b;">*</span></label>
+                <input id="barang-nama-pengirim" type="text" required placeholder="Masukkan nama lengkap pengirim / instansi" />
+              </div>
+
+              <div class="field-group">
+                <label for="barang-jenis">Jenis Barang <span style="color:#991b1b;">*</span></label>
+                <input id="barang-jenis" type="text" required placeholder="Contoh: 2 Dus Sembako & 15 Buku Tulis" />
+              </div>
+
+              <div class="field-group">
+                <label for="barang-no-resi">No. Resi Pengiriman <span style="color:#991b1b;">*</span></label>
+                <input id="barang-no-resi" type="text" required placeholder="Contoh: JNE-882910394 / ANTAR-LANGSUNG" />
+              </div>
+
+              <div class="field-group">
+                <label for="barang-foto">Upload Gambar (Bukti Barang / Resi) <span style="color:#991b1b;">*</span></label>
+                <input id="barang-foto" type="file" accept="image/*" required onchange="previewDonasiBarangFoto(event)" />
+                <div id="barang-foto-preview-wrap" class="foto-preview-box" style="display:none;margin-top:8px;">
+                  <img id="barang-foto-preview-img" src="" alt="Preview Bukti Donasi Barang" />
+                </div>
+              </div>
+
+              <button type="submit" id="btn-submit-donasi-barang" class="btn-donasi-cta">Konfirmasi</button>
+            </form>
+            <button type="button" class="btn-donasi-back-link" onclick="setDonasiBarangStep(1)">← Kembali ke Alamat Panti</button>
+          </div>
+
+          <!-- TAHAP 3: UCAPAN TERIMA KASIH -->
+          <div id="donasi-barang-step-3" class="donasi-step-pane">
+            <div class="donasi-heading-block">
+              <h2>Terima Kasih!</h2>
+              <p>Konfirmasi donasi barang Anda telah kami terima dan tercatat di sistem Panti Asuhan Maranatha. Pengurus akan memverifikasi paket saat tiba di panti.</p>
+            </div>
+
+            <div class="qris-summary-box" style="margin:0 auto;">
+              <div><strong>Nama Pengirim :</strong> <span id="barang-rincian-nama">-</span></div>
+              <div><strong>Jenis Barang :</strong> <span id="barang-rincian-jenis">-</span></div>
+              <div><strong>No. Resi :</strong> <span id="barang-rincian-resi" style="color:#7a1215;font-weight:700;">-</span></div>
+              <div><strong>Status :</strong> <span style="color:#904d00;font-weight:700;">Menunggu Verifikasi Pengurus</span></div>
+            </div>
+
+            <button type="button" class="btn-donasi-cta" onclick="switchMainView('view-home')">Kembali ke Menu Utama</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. PANEL PENGURUS / PORTAL SIM ADMIN
+       ===================================================================== -->
+  <div id="view-admin" class="view-section">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div>
+          <div class="sidebar-top-brand">
+            <div class="sidebar-brand-icon">MA</div>
+            <div class="brand-logo-text">
+              Portal SIM
+              <small>Panti Asuhan Maranatha</small>
+            </div>
+          </div>
+          <div class="sidebar-nav-section">
+            <div class="sidebar-nav-label">NAVIGASI UTAMA</div>
+            <nav class="sidebar-nav-list" aria-label="Navigasi Admin">
+              <button type="button" class="sidebar-nav-btn active" data-admin-nav="admin-beranda" onclick="openAdminModule('admin-beranda')">
+                Beranda Utama
+              </button>
+              <button type="button" class="sidebar-nav-btn" data-admin-nav="admin-jejak" onclick="openAdminModule('admin-jejak')">
+                Rekam Jejak Perkembangan
+              </button>
+              <button type="button" class="sidebar-nav-btn" data-admin-nav="admin-alumni" onclick="openAdminModule('admin-alumni')">
+                Manajemen Alumni
+              </button>
+              <button type="button" class="sidebar-nav-btn" data-admin-nav="admin-donasi" onclick="openAdminModule('admin-donasi')">
+                Manajemen Donasi &amp;<br />Kwitansi
+              </button>
+              <button type="button" class="sidebar-nav-btn" data-admin-nav="admin-konten" onclick="openAdminModule('admin-konten')">
+                Berita &amp; Galeri Foto
+              </button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="sidebar-user-footer">
+          <div class="sidebar-user-card">
+            <div class="sidebar-user-top">
+              <div class="sidebar-avatar" id="sidebar-user-initials">H</div>
+              <div>
+                <div class="sidebar-user-name" id="sidebar-user-name">Hesikel</div>
+                <div class="sidebar-user-role" id="sidebar-user-role">Ketua Pengurus</div>
+              </div>
+            </div>
+            <div class="sidebar-user-bottom">
+              <span class="badge-admin-aktif" id="sidebar-user-status">Admin Aktif</span>
+              <button type="button" class="btn-keluar" onclick="handleLogout()">
+                <img src="assets/3f8df.svg" width="12" height="12" alt="" />
+                <span>Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Top Search Header -->
+      <header class="admin-topbar">
+        <div class="admin-search-wrap">
+          <img src="assets/62d44.svg" width="15" height="15" alt="" />
+          <input id="admin-global-search" type="search" placeholder="Cari data anak, nomor induk, alumni, atau donatur..." oninput="filterAdminTables(this.value)" />
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn-topbar-outline" onclick="openModal('modal-akun')">Kelola Akun Pengurus</button>
+          <button type="button" class="btn-topbar-outline" onclick="switchMainView('view-home')">Lihat Website Publik</button>
+        </div>
+      </header>
+
+      <!-- =================================================================
+           MODUL ADMIN 1: BERANDA UTAMA
+           ================================================================= -->
+      <main id="admin-beranda" class="admin-module active">
+        <div class="admin-welcome-card">
+          <div>
+            <h1 id="welcome-admin-heading">Selamat Datang kembali, Hesikel</h1>
+            <p>Ringkasan terpadu seluruh data anak asuh aktif, alumni mandiri, dan penerimaan donasi yang tersimpan langsung di database Portal SIM.</p>
+          </div>
+          <button type="button" class="btn-maroon-sm" onclick="prepareAnakForm()">
+            + Tambah Anak Asuh
+          </button>
+        </div>
+
+        <div class="admin-metrics-row">
+          <div class="metric-card">
+            <div>
+              <div class="metric-card-top">
+                <div class="metric-card-title">TOTAL ANAK ASUH<br />AKTIF</div>
+                <div class="metric-icon-box"></div>
+              </div>
+              <div class="metric-big-value" id="metric-total-anak">0</div>
+            </div>
+            <div class="metric-card-foot" id="metric-breakdown-anak">0 Putra / 0 Putri</div>
+            <div class="metric-bottom-bar"></div>
+          </div>
+
+          <div class="metric-card">
+            <div>
+              <div class="metric-card-top">
+                <div class="metric-card-title">TOTAL ALUMNI<br />MANDIRI</div>
+                <div class="metric-icon-box amber"></div>
+              </div>
+              <div class="metric-big-value" id="metric-total-alumni">0</div>
+            </div>
+            <div class="metric-card-foot" id="metric-breakdown-alumni">0 Kerja / 0 Kuliah / 0 Usaha</div>
+            <div class="metric-bottom-bar brown"></div>
+          </div>
+
+          <div class="metric-card">
+            <div>
+              <div class="metric-card-top">
+                <div class="metric-card-title">TOTAL DONASI<br />TERCATAT</div>
+                <div class="metric-icon-box"></div>
+              </div>
+              <div class="metric-big-value" id="metric-total-donasi">Rp 0</div>
+            </div>
+            <div class="metric-card-foot" id="metric-breakdown-donasi">0 Transaksi Donasi</div>
+            <div class="metric-bottom-bar orange"></div>
+          </div>
+        </div>
+
+        <!-- Buku Induk Digital -->
+        <div class="admin-table-card">
+          <div class="table-card-header">
+            <div class="table-title-group">
+              <div class="table-title-row">
+                <h2>Buku Induk Digital</h2>
+              </div>
+              <p class="table-subtitle">Daftar lengkap data induk anak asuh asrama dan binaan aktif tahun 2026 yang terintegrasi dengan rekam jejak tumbuh kembang.</p>
+            </div>
+            <div class="filter-pills-group" id="santri-filter-pills">
+              <button type="button" class="filter-pill active" onclick="filterSantriJenjang('ALL', this)">Semua (<span id="count-anak-all">0</span>)</button>
+              <button type="button" class="filter-pill" onclick="filterSantriJenjang('SD', this)">SD (<span id="count-anak-sd">0</span>)</button>
+              <button type="button" class="filter-pill" onclick="filterSantriJenjang('SMP', this)">SMP (<span id="count-anak-smp">0</span>)</button>
+              <button type="button" class="filter-pill" onclick="filterSantriJenjang('SMA', this)">SMA/SMK (<span id="count-anak-sma">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrap">
+            <table class="data-table" id="table-buku-induk">
+              <colgroup>
+                <col style="width:14%;" />
+                <col style="width:21%;" />
+                <col style="width:18%;" />
+                <col style="width:18%;" />
+                <col style="width:13%;" />
+                <col style="width:16%;" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>NO. INDUK</th>
+                  <th>NAMA ANAK</th>
+                  <th>USIA &amp; KELAS</th>
+                  <th>ASAL / WALI</th>
+                  <th>STATUS BINAAN</th>
+                  <th>AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-buku-induk"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer-bar">
+            <span id="footer-info-anak">Menampilkan 0 total anak asuh terdaftar</span>
+            <button type="button" class="table-footer-link" onclick="openAdminModule('admin-jejak')">
+              <span>Lihat Rekam Jejak Anak</span>
+              <img src="assets/e1590.svg" width="11" height="11" alt="" />
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- =================================================================
+           MODUL ADMIN 1B: INPUT / EDIT ANAK BARU
+           ================================================================= -->
+      <section id="admin-input-anak" class="admin-module">
+        <div class="form-breadcrumb-bar">
+          <div>
+            <div class="breadcrumb-trail">
+              <span>Beranda Utama</span> / <span class="current" id="anak-form-breadcrumb">Input Anak Asuh Baru</span>
+            </div>
+            <h1 class="form-page-title" id="anak-form-title">Formulir Pendaftaran Anak Asuh Baru</h1>
+            <p class="form-page-desc">Lengkapi data identitas anak asuh untuk disimpan ke dalam database Buku Induk Digital.</p>
+          </div>
+          <div class="form-top-actions">
+            <button type="button" class="btn-batal-outline" onclick="openAdminModule('admin-beranda')">Batal / Kembali</button>
+            <button type="button" class="btn-simpan-resmi" onclick="submitAnakForm()">
+              <img src="assets/56b17.svg" width="13" height="16" alt="" />
+              <span>Simpan &amp; Publikasikan</span>
+            </button>
+          </div>
+        </div>
+
+        <input id="anak-edit-id" type="hidden" value="" />
+
+        <div class="form-section-card">
+          <div class="form-grid-2">
+            <div class="admin-field">
+              <label for="anak-nama">Nama Lengkap Anak</label>
+              <input id="anak-nama" type="text" placeholder="Masukkan nama lengkap anak asuh..." required />
+            </div>
+            <div class="admin-field">
+              <label for="anak-induk">Nomor Induk</label>
+              <input id="anak-induk" type="text" placeholder="Contoh: MR-2026-065" required />
+            </div>
+            <div class="admin-field">
+              <label for="anak-gender">Jenis Kelamin</label>
+              <select id="anak-gender">
+                <option value="Putra">Putra</option>
+                <option value="Putri">Putri</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="anak-jenjang">Jenjang Pendidikan</label>
+              <select id="anak-jenjang">
+                <option value="SD">SD</option>
+                <option value="SMP" selected>SMP</option>
+                <option value="SMA">SMA / SMK</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="anak-usia">Usia (Tahun)</label>
+              <select id="anak-usia" class="number-scroll-select"></select>
+            </div>
+            <div class="admin-field">
+              <label for="anak-kelas">Kelas</label>
+              <select id="anak-kelas">
+                <option value="Kelas 1">Kelas 1</option>
+                <option value="Kelas 2">Kelas 2</option>
+                <option value="Kelas 3">Kelas 3</option>
+                <option value="Kelas 4">Kelas 4</option>
+                <option value="Kelas 5">Kelas 5</option>
+                <option value="Kelas 6">Kelas 6</option>
+                <option value="Kelas 7">Kelas 7</option>
+                <option value="Kelas 8" selected>Kelas 8</option>
+                <option value="Kelas 9">Kelas 9</option>
+                <option value="Kelas 10">Kelas 10</option>
+                <option value="Kelas 11">Kelas 11</option>
+                <option value="Kelas 12">Kelas 12</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="anak-asal">Daerah Asal</label>
+              <input id="anak-asal" type="text" placeholder="Contoh: Surabaya, Jawa Timur" required />
+            </div>
+            <div class="admin-field">
+              <label for="anak-wali">Nama Wali</label>
+              <input id="anak-wali" type="text" placeholder="Contoh: Bapak Ahmad" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;">
+            <input id="anak-validasi" type="checkbox" checked style="width:18px;height:18px;accent-color:#8c0303;" />
+            <span>Saya menyatakan data anak asuh di atas sudah valid</span>
+          </label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" id="btn-delete-anak-form" class="btn-danger-solid" style="display:none;" onclick="deleteAnakFromForm()">
+              Hapus Data Anak
+            </button>
+            <button type="button" class="btn-simpan-resmi" onclick="submitAnakForm()">
+              <img src="assets/04283.svg" width="16" height="16" alt="" />
+              <span>Simpan Data Anak</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODUL ADMIN 2: REKAM JEJAK PERKEMBANGAN
+           ================================================================= -->
+      <section id="admin-jejak" class="admin-module">
+        <div class="jejak-top-bar">
+          <div>
+            <h1>Rekam Jejak Tumbuh<br />Kembang &amp; Kesehatan Anak</h1>
+            <div class="jejak-child-selector">
+              <label for="jejak-select-anak">Pilih Anak Asuh:</label>
+              <select id="jejak-select-anak" onchange="renderJejakDetailForSelected()"></select>
+            </div>
+          </div>
+          <button type="button" class="btn-catat-rekam" onclick="prepareInputJejak()">
+            <span>+ Catat Rekam Baru</span>
+          </button>
+        </div>
+
+        <div class="jejak-grid">
+          <!-- KOLOM KIRI -->
+          <div class="jejak-col">
+            <div class="jejak-card">
+              <div class="jejak-card-head">
+                <div class="jejak-card-title-wrap">
+                  <span class="accent-pill-v"></span>
+                  <h2>Pertumbuhan Antropometri</h2>
+                </div>
+                <span class="status-pill-green" id="jejak-status-gizi">Gizi Baik (Normal)</span>
+              </div>
+              <div class="antropometri-strip">
+                <div class="antropometri-box">
+                  <small>Tinggi Badan Saat Ini</small>
+                  <strong id="jejak-view-tb">-</strong>
+                </div>
+                <div class="antropometri-box">
+                  <small>Berat Badan Saat Ini</small>
+                  <strong id="jejak-view-bb">-</strong>
+                </div>
+                <div class="antropometri-box">
+                  <small>Indeks Massa Tubuh (IMT)</small>
+                  <strong id="jejak-view-imt">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="jejak-card">
+              <div class="jejak-card-head">
+                <div class="jejak-card-title-wrap">
+                  <span class="accent-pill-v coral"></span>
+                  <h2>Ringkasan Status Medis</h2>
+                </div>
+                <span class="status-pill-amber" id="jejak-view-tanggal">-</span>
+              </div>
+
+              <div class="medis-4-grid">
+                <div class="medis-mini-card">
+                  <span>Gol. Darah</span>
+                  <strong id="jejak-view-goldar">-</strong>
+                  <small id="jejak-view-tensi">Tensi: -</small>
+                </div>
+                <div class="medis-mini-card">
+                  <span>Riwayat Alergi</span>
+                  <strong id="jejak-view-alergi" style="font-size:13px;">-</strong>
+                  <small id="jejak-view-hb">Hb: -</small>
+                </div>
+                <div class="medis-mini-card">
+                  <span>Kesehatan Gigi</span>
+                  <strong id="jejak-view-gigi" style="font-size:13px;">-</strong>
+                  <small id="jejak-view-suhu">Suhu: -</small>
+                </div>
+                <div class="medis-mini-card">
+                  <span>Visus Mata</span>
+                  <strong id="jejak-view-visus" style="font-size:14px;">-</strong>
+                  <small>Pemeriksaan Rutin</small>
+                </div>
+              </div>
+
+              <div class="puskesmas-banner">
+                <div class="puskesmas-icon">+</div>
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:14px;color:#3d060a;">Pemeriksaan Berkala Puskesmas &amp; Intervensi</strong>
+                    <span style="font-size:11px;font-weight:700;color:#630001;" id="jejak-view-petugas">-</span>
+                  </div>
+                  <p id="jejak-view-intervensi" style="font-size:13px;line-height:20px;color:#5a413d;text-align:justify;">-</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="jejak-card">
+              <div class="jejak-card-head">
+                <div class="jejak-card-title-wrap">
+                  <span class="accent-pill-v brown"></span>
+                  <h2>Log Bimbingan Psikososial &amp; Perilaku</h2>
+                </div>
+                <button type="button" style="background:#ffe1e0;padding:6px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#630001;" onclick="prepareInputJejak()">
+                  <img src="assets/9897e.svg" width="13" height="13" alt="" />
+                  <span>Tambah Catatan</span>
+                </button>
+              </div>
+
+              <div class="psikososial-item">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <span class="psikososial-tag" id="jejak-view-kat-bimbingan">Keaktifan Belajar Asrama</span>
+                  <span style="font-size:11px;font-weight:700;color:#5a413d;" id="jejak-view-konselor">-</span>
+                </div>
+                <p id="jejak-view-perilaku">-</p>
+              </div>
+
+              <div class="psikososial-item">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <span class="psikososial-tag" style="background:#ffe9e7;color:#402800;">Evaluasi Kamar &amp; Kedisiplinan</span>
+                  <span style="font-size:11px;font-weight:700;color:#5a413d;" id="jejak-view-adab">-</span>
+                </div>
+                <p id="jejak-view-kamar">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN -->
+          <div class="jejak-col">
+            <div class="jejak-card">
+              <div class="jejak-card-head">
+                <div class="jejak-card-title-wrap">
+                  <span class="accent-pill-v"></span>
+                  <h2>Perkembangan Akademik</h2>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+                <div style="background:#fff0ef;border-radius:12px;padding:14px;">
+                  <small style="font-size:10px;color:#5a413d;font-weight:700;">Peringkat Kelas</small>
+                  <strong id="jejak-view-peringkat" style="display:block;font-size:18px;color:#3d060a;margin-top:4px;">-</strong>
+                </div>
+                <div style="background:#fff0ef;border-radius:12px;padding:14px;">
+                  <small style="font-size:10px;color:#5a413d;font-weight:700;">Nilai Rata-rata</small>
+                  <strong id="jejak-view-nilai" style="display:block;font-size:18px;color:#3d060a;margin-top:4px;">-</strong>
+                </div>
+              </div>
+
+              <div style="font-size:12px;font-weight:700;color:#5a413d;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:10px;">
+                CAPAIAN PRESTASI &amp; BAKAT MINAT
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="background:#fff0ef;border-radius:8px;padding:12px;">
+                  <strong id="jejak-view-prestasi" style="font-size:14px;color:#3d060a;display:block;">-</strong>
+                  <span id="jejak-view-delegasi" style="font-size:12px;color:#5a413d;">-</span>
+                </div>
+                <div style="background:#fff0ef;border-radius:8px;padding:12px;">
+                  <strong style="font-size:14px;color:#3d060a;display:block;">Pengembangan Bakat &amp; Minat</strong>
+                  <span id="jejak-view-tahfidz" style="font-size:12px;color:#5a413d;">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="jejak-card">
+              <div class="jejak-card-head">
+                <div class="jejak-card-title-wrap">
+                  <span class="accent-pill-v red"></span>
+                  <h2>Timeline Catatan Berkala</h2>
+                </div>
+              </div>
+
+              <div class="timeline-list" id="jejak-timeline-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODUL ADMIN 2B: INPUT JEJAK BARU
+           ================================================================= -->
+      <section id="admin-input-jejak" class="admin-module">
+        <div class="form-breadcrumb-bar">
+          <div>
+            <div class="breadcrumb-trail">
+              <span>Rekam Jejak Anak</span> / <span class="current">Formulir Pemeriksaan Baru</span>
+            </div>
+            <h1 class="form-page-title">Input Catatan Perkembangan &amp; Pemeriksaan Anak</h1>
+            <p class="form-page-desc">Formulir pencatatan kurva antropometri, riwayat medis klinis, capaian akademik &amp; kepribadian anak terpadu.</p>
+          </div>
+          <div class="form-top-actions">
+            <button type="button" class="btn-batal-outline" onclick="openAdminModule('admin-jejak')">Batal / Kembali</button>
+            <button type="button" class="btn-simpan-resmi" onclick="submitInputJejak()">
+              <img src="assets/56b17.svg" width="13" height="16" alt="" />
+              <span>Simpan &amp; Publikasikan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-section-card">
+          <div class="admin-field" style="max-width:606px;">
+            <label for="jejak-input-anak-id">Pilih Nama Anak Asuh</label>
+            <select id="jejak-input-anak-id"></select>
+          </div>
+        </div>
+
+        <div class="form-section-card" style="padding:7px;display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="#card-antropometri" style="background:#8c0303;color:#fff;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;">1. Antropometri &amp; Tumbuh Kembang</a>
+          <a href="#card-medis" style="color:#57534e;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;">2. Pemeriksaan Fisik &amp; Medis</a>
+          <a href="#card-akademik" style="color:#57534e;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;">3. Capaian Akademik &amp; Tahfidz</a>
+          <a href="#card-psikososial" style="color:#57534e;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;">4. Bimbingan Karakter &amp; Asrama</a>
+        </div>
+
+        <!-- Card 01 -->
+        <div id="card-antropometri" class="form-section-card">
+          <div class="form-card-header">
+            <span class="step-num-badge">01</span>
+            <h3 style="font-size:14px;font-weight:700;">Pertumbuhan Antropometri</h3>
+          </div>
+          <div class="form-grid-4">
+            <div class="admin-field">
+              <label for="jejak-tgl">Tanggal Pengukuran</label>
+              <input id="jejak-tgl" type="date" value="2026-03-14" />
+            </div>
+            <div class="admin-field">
+              <label for="jejak-petugas">Petugas / Kader Kesehatan</label>
+              <input id="jejak-petugas" type="text" value="dr. Aisyah Putri" />
+            </div>
+            <div class="admin-field">
+              <label for="jejak-tb">Tinggi Badan (TB) (cm)</label>
+              <select id="jejak-tb" class="number-scroll-select" onchange="hitungIMT()"></select>
+            </div>
+            <div class="admin-field">
+              <label for="jejak-bb">Berat Badan (BB) (kg)</label>
+              <select id="jejak-bb" class="number-scroll-select" onchange="hitungIMT()"></select>
+            </div>
+          </div>
+
+          <div class="imt-calc-banner">
+            <div style="border-right:1px solid #ffe5e3;padding-right:12px;">
+              <small style="font-size:11px;font-weight:700;color:#78716c;">INDEKS MASSA TUBUH (IMT)</small>
+              <strong id="hasil-imt" style="display:block;font-size:22px;color:#1c1917;margin-top:4px;">19.5 kg/m²</strong>
+            </div>
+            <div style="border-right:1px solid #ffe5e3;padding-right:12px;">
+              <small style="font-size:11px;font-weight:700;color:#78716c;">Z-SCORE ANTHROPLUS</small>
+              <div style="margin-top:6px;">
+                <span style="background:#d1fae5;color:#047857;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px;">Sehat</span>
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="jejak-gizi">STATUS GIZI (KEMENKES)</label>
+              <select id="jejak-gizi">
+                <option value="Gizi Baik (Normal)">Gizi Baik (Normal)</option>
+                <option value="Gizi Kurang">Gizi Kurang</option>
+                <option value="Gizi Lebih">Gizi Lebih</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div id="card-medis" class="form-section-card">
+          <div class="form-card-header">
+            <span class="step-num-badge">02</span>
+            <h3 style="font-size:14px;font-weight:700;">Pemeriksaan Klinis, Gigi &amp; Tanda Vital</h3>
+          </div>
+          <div class="form-grid-4">
+            <div class="admin-field">
+              <label for="medis-goldar">Golongan Darah</label>
+              <select id="medis-goldar">
+                <option value="O+">O+</option>
+                <option value="A+">A+</option>
+                <option value="B+">B+</option>
+                <option value="AB+">AB+</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="medis-tensi">Tekanan Darah (Tensi)</label>
+              <input id="medis-tensi" type="text" value="110/70 mmHg" />
+            </div>
+            <div class="admin-field">
+              <label for="medis-hb">Hemoglobin (Hb)</label>
+              <input id="medis-hb" type="text" value="13.5 g/dL" />
+            </div>
+            <div class="admin-field">
+              <label for="medis-suhu">Suhu Tubuh</label>
+              <input id="medis-suhu" type="text" value="36.5 °C" />
+            </div>
+          </div>
+
+          <div class="form-grid-4" style="margin-top:16px;">
+            <div class="admin-field">
+              <label for="medis-gigi">Kondisi Gigi &amp; Mulut</label>
+              <select id="medis-gigi">
+                <option value="Sehat / Tidak Ada Karies">Sehat / Tidak Ada Karies</option>
+                <option value="Perlu Perawatan Ringan">Perlu Perawatan Ringan</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="medis-visus">Visus Mata (Kanan / Kiri)</label>
+              <input id="medis-visus" type="text" value="6/6 (Normal)" />
+            </div>
+            <div class="admin-field" style="grid-column: span 2;">
+              <label for="medis-alergi">Riwayat Alergi &amp; Kontraindikasi</label>
+              <input id="medis-alergi" type="text" value="Tidak ada alergi obat/makanan" />
+            </div>
+          </div>
+
+          <div class="admin-field" style="margin-top:16px;padding-top:16px;border-top:1px solid #f5f5f4;">
+            <label for="medis-intervensi">Intervensi Medis / Vitamin &amp; Suplemen yang Diberikan</label>
+            <textarea id="medis-intervensi">Pemberian multivitamin dan pemeriksaan rutin Puskesmas.</textarea>
+          </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div id="card-akademik" class="form-section-card">
+          <div class="form-card-header">
+            <span class="step-num-badge">03</span>
+            <h3 style="font-size:14px;font-weight:700;">Perkembangan Akademik &amp; Prestasi Anak</h3>
+          </div>
+          <div class="form-grid-3">
+            <div class="admin-field">
+              <label>Peringkat di Sekolah</label>
+              <div style="display:flex;gap:8px;">
+                <select id="akad-peringkat" class="number-scroll-select" style="width:50%;"></select>
+                <select id="akad-jumlah-siswa" class="number-scroll-select" style="width:50%;"></select>
+              </div>
+            </div>
+            <div class="admin-field">
+              <label>Nilai Rata-rata Rapor</label>
+              <div style="display:flex;gap:8px;">
+                <select id="akad-nilai" class="number-scroll-select" style="width:50%;"></select>
+                <select id="akad-semester" style="width:50%;"><option>Semester Genap</option><option>Semester Ganjil</option></select>
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="akad-tahfidz">Kegiatan Bakat &amp; Ekstrakurikuler</label>
+              <input id="akad-tahfidz" type="text" value="Paduan Suara & Pramuka" />
+            </div>
+          </div>
+
+          <div style="margin-top:16px;background:rgba(250,250,249,0.7);border:1px solid #e7e5e4;border-radius:12px;padding:17px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:12px;">CAPAIAN PRESTASI &amp; LOMBA TERKINI</div>
+            <div class="form-grid-2">
+              <div class="admin-field">
+                <label for="akad-prestasi">Nama Prestasi / Kejuaraan</label>
+                <input id="akad-prestasi" type="text" placeholder="Contoh: Juara 1 Olimpiade Matematika" />
+              </div>
+              <div class="admin-field">
+                <label for="akad-delegasi">Delegasi / Keikutsertaan Mendatang</label>
+                <input id="akad-delegasi" type="text" placeholder="Contoh: Lomba Cerdas Cermat Tingkat Kota" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 04 -->
+        <div id="card-psikososial" class="form-section-card">
+          <div class="form-card-header">
+            <span class="step-num-badge">04</span>
+            <h3 style="font-size:14px;font-weight:700;">Catatan Psikososial, Sikap &amp; Kedisiplinan Asrama</h3>
+          </div>
+          <div class="form-grid-3">
+            <div class="admin-field">
+              <label for="psiko-kategori">Kategori Bimbingan</label>
+              <select id="psiko-kategori">
+                <option value="Keaktifan Belajar Asrama">Keaktifan Belajar Asrama</option>
+                <option value="Interaksi Sosial & Kepribadian">Interaksi Sosial &amp; Kepribadian</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="psiko-adab">Indikator Sikap &amp; Kedisiplinan</label>
+              <select id="psiko-adab">
+                <option value="Sangat Baik (Teladan)">Sangat Baik (Teladan)</option>
+                <option value="Baik">Baik</option>
+                <option value="Perlu Pendampingan">Perlu Pendampingan</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="psiko-konselor">Konselor / Wali Kamar</label>
+              <input id="psiko-konselor" type="text" value="Bapak Antonius Wijaya" />
+            </div>
+          </div>
+          <div class="admin-field" style="margin-top:16px;">
+            <label for="psiko-catatan">Catatan Kualitatif Perilaku &amp; Interaksi Sosial Anak</label>
+            <textarea id="psiko-catatan">Aktif mengikuti kegiatan belajar malam asrama dan ramah terhadap teman sekamar.</textarea>
+          </div>
+          <div class="admin-field" style="margin-top:16px;">
+            <label for="psiko-kamar">Evaluasi Kebersihan Kamar &amp; Inventaris Pribadi</label>
+            <input id="psiko-kamar" type="text" value="Kamar bersih, tempat tidur dan lemari tertata rapi." />
+          </div>
+        </div>
+
+        <div class="form-section-card" style="display:flex;align-items:center;justify-content:space-between;">
+          <label style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;">
+            <input id="jejak-validasi" type="checkbox" checked style="width:18px;height:18px;accent-color:#8c0303;" />
+            <span>Saya menyatakan catatan pemeriksaan &amp; perkembangan ini sudah valid</span>
+          </label>
+          <button type="button" class="btn-simpan-resmi" style="padding:10px 24px;border-radius:12px;" onclick="submitInputJejak()">
+            <img src="assets/04283.svg" width="16" height="16" alt="" />
+            <span>Simpan Rekam Jejak</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODUL ADMIN 3: MANAJEMEN ALUMNI (TANPA DOT, FONT ARIMO, ALIGNMENT JUSTIFY)
+           ================================================================= -->
+      <section id="admin-alumni" class="admin-module">
+        <div class="admin-table-card">
+          <div class="table-card-header" style="border-bottom:1px solid #f6ebee;">
+            <div class="table-title-group">
+              <div class="table-title-row">
+                <h2>Manajemen Alumni &amp; Tracer Study</h2>
+              </div>
+              <p class="table-subtitle">Pemantauan kemandirian, jenjang karir, dan studi lanjut lulusan Panti Asuhan Maranatha secara berkelanjutan.</p>
+            </div>
+            <button type="button" class="btn-maroon-sm" onclick="prepareAlumniForm()">
+              + Tambah Data Alumni
+            </button>
+          </div>
+
+          <div style="background:rgba(252,241,243,0.5);padding:16px 24px;border-bottom:1px solid #f6ebee;">
+            <div class="filter-pills-group" id="alumni-filter-pills">
+              <button type="button" class="filter-pill active" onclick="filterAlumniStatus('ALL', this)">Semua (<span id="count-alumni-all">0</span>)</button>
+              <button type="button" class="filter-pill" onclick="filterAlumniStatus('KERJA', this)">Bekerja (<span id="count-alumni-kerja">0</span>)</button>
+              <button type="button" class="filter-pill" onclick="filterAlumniStatus('KULIAH', this)">Kuliah / PTN &amp; PTS (<span id="count-alumni-kuliah">0</span>)</button>
+              <button type="button" class="filter-pill" onclick="filterAlumniStatus('USAHA', this)">Wirausaha Mandiri (<span id="count-alumni-usaha">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrap">
+            <table class="data-table" id="table-alumni">
+              <colgroup>
+                <col style="width:14%;" />
+                <col style="width:22%;" />
+                <col style="width:15%;" />
+                <col style="width:21%;" />
+                <col style="width:16%;" />
+                <col style="width:12%;" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>NO. ALUMNI / LULUS</th>
+                  <th>NAMA ALUMNI</th>
+                  <th>STATUS KEMANDIRIAN</th>
+                  <th>INSTITUSI / KAMPUS / USAHA</th>
+                  <th>BIDANG / JABATAN</th>
+                  <th>AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-alumni"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer-bar">
+            <span id="footer-info-alumni">Menampilkan 0 total alumni terdaftar</span>
+            <button type="button" class="table-footer-link" onclick="filterAlumniStatus('ALL', document.querySelector('#alumni-filter-pills .filter-pill'))">
+              <span>Tampilkan Semua Alumni</span>
+              <img src="assets/e1590.svg" width="11" height="11" alt="" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODUL ADMIN 3B: INPUT / EDIT ALUMNI BARU
+           ================================================================= -->
+      <section id="admin-input-alumni" class="admin-module">
+        <div class="form-breadcrumb-bar">
+          <div>
+            <div class="breadcrumb-trail">
+              <span>Manajemen Alumni</span> / <span class="current" id="alumni-form-breadcrumb">Input Data Alumni</span>
+            </div>
+            <h1 class="form-page-title" id="alumni-form-title">Formulir Tracer Study &amp; Data Alumni</h1>
+            <p class="form-page-desc">Tambahkan atau perbarui data kemandirian lulusan panti untuk database Tracer Study.</p>
+          </div>
+          <div class="form-top-actions">
+            <button type="button" class="btn-batal-outline" onclick="openAdminModule('admin-alumni')">Batal / Kembali</button>
+            <button type="button" class="btn-simpan-resmi" onclick="submitAlumniForm()">
+              <img src="assets/56b17.svg" width="13" height="16" alt="" />
+              <span>Simpan &amp; Publikasikan</span>
+            </button>
+          </div>
+        </div>
+
+        <input id="alumni-edit-id" type="hidden" value="" />
+
+        <div class="form-section-card">
+          <div class="form-grid-2">
+            <div class="admin-field">
+              <label for="alumni-nama">Nama Lengkap Alumni</label>
+              <input id="alumni-nama" type="text" placeholder="Nama lengkap alumni..." required />
+            </div>
+            <div class="admin-field">
+              <label for="alumni-no">Nomor Alumni</label>
+              <input id="alumni-no" type="text" placeholder="Contoh: AL-2026-045" required />
+            </div>
+            <div class="admin-field">
+              <label for="alumni-tahun">Tahun Lulus</label>
+              <select id="alumni-tahun" class="number-scroll-select"></select>
+            </div>
+            <div class="admin-field">
+              <label for="alumni-sekolah">Asal Sekolah</label>
+              <input id="alumni-sekolah" type="text" placeholder="Contoh: Alumni SMKN 5 Surabaya" required />
+            </div>
+            <div class="admin-field">
+              <label for="alumni-kategori">Kategori Kemandirian</label>
+              <select id="alumni-kategori">
+                <option value="KERJA">Bekerja</option>
+                <option value="KULIAH">Kuliah / PTN &amp; PTS</option>
+                <option value="USAHA">Wirausaha Mandiri</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="alumni-institusi">Institusi / Kampus / Usaha</label>
+              <input id="alumni-institusi" type="text" placeholder="Contoh: PT Astra International / ITS Surabaya" required />
+            </div>
+            <div class="admin-field">
+              <label for="alumni-cabang">Cabang / Lokasi</label>
+              <input id="alumni-cabang" type="text" placeholder="Contoh: Cabang Surabaya" />
+            </div>
+            <div class="admin-field">
+              <label for="alumni-bidang">Bidang / Program Studi</label>
+              <input id="alumni-bidang" type="text" placeholder="Contoh: Teknologi Informasi" />
+            </div>
+            <div class="admin-field" style="grid-column: span 2;">
+              <label for="alumni-jabatan">Jabatan / Posisi</label>
+              <input id="alumni-jabatan" type="text" placeholder="Contoh: Junior Programmer / Mahasiswa S1" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-card" style="display:flex;align-items:center;justify-content:space-between;">
+          <label style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;">
+            <input id="alumni-validasi" type="checkbox" checked style="width:18px;height:18px;accent-color:#8c0303;" />
+            <span>Saya menyatakan data alumni ini sudah terverifikasi</span>
+          </label>
+          <button type="button" class="btn-simpan-resmi" onclick="submitAlumniForm()">
+            <img src="assets/04283.svg" width="16" height="16" alt="" />
+            <span>Simpan Data Alumni</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODUL ADMIN 4: MANAJEMEN DONASI & KWITANSI (TANPA DOT, ALIGNMENT JUSTIFY RAPI)
+           ================================================================= -->
+      <section id="admin-donasi" class="admin-module">
+        <div class="donasi-admin-hero">
+          <div>
+            <h1>Manajemen Donasi &amp; Transparansi Keuangan</h1>
+            <p>Rekonsiliasi mutasi penerimaan donasi masyarakat yang masuk melalui formulir donasi publik maupun pencatatan manual pengurus beserta penerbitan kuitansi resmi.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-batal-outline" onclick="openModal('modal-pengeluaran')">+ Catat Pengeluaran</button>
+            <button type="button" class="btn-maroon-sm" onclick="openModal('modal-donasi-manual')">+ Catat Donasi Masuk</button>
+          </div>
+        </div>
+
+        <div class="donasi-finance-cards">
+          <div class="finance-card">
+            <div class="finance-card-accent"></div>
+            <div style="font-size:11px;font-weight:700;color:#5a413d;letter-spacing:0.55px;text-transform:uppercase;">
+              REALISASI PENGELUARAN
+            </div>
+            <div class="finance-amount-row">
+              <strong id="donasi-total-pengeluaran">Rp 0</strong>
+            </div>
+            <p class="finance-subtext">Akumulasi realisasi pengeluaran operasional pendidikan, konsumsi, dan layanan kesehatan anak asuh.</p>
+          </div>
+
+          <div class="finance-card">
+            <div class="finance-card-accent maroon"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="font-size:11px;font-weight:700;color:#5a413d;letter-spacing:0.55px;text-transform:uppercase;">
+                SALDO KAS &amp; OPERASIONAL
+              </div>
+              <button type="button" class="btn-table-action danger" onclick="openModal('modal-reset-saldo')">
+                Kosongkan Saldo Kas
+              </button>
+            </div>
+            <div class="finance-amount-row">
+              <strong id="donasi-saldo-kas" style="color:#630001;">Rp 0</strong>
+            </div>
+            <p class="finance-subtext" id="donasi-total-terverifikasi-info">Total penerimaan terverifikasi dikurangi realisasi pengeluaran.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-card">
+          <div class="table-card-header">
+            <div class="table-title-group">
+              <div class="table-title-row">
+                <h2>Log Transaksi Donasi Masuk</h2>
+              </div>
+              <p class="table-subtitle">Rekonsiliasi mutasi penerimaan kas, donasi pendidikan, operasional, dan pembangunan resmi beserta verifikasi kuitansi digital.</p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <select id="filter-donasi-akad" onchange="renderDonasiTable()" style="background:#fff0ef;padding:8px 12px;border-radius:8px;border:none;font-size:12px;font-weight:700;color:#3d060a;">
+                <option value="ALL">Semua Program Donasi</option>
+                <option value="Donasi Pendidikan">Donasi Pendidikan</option>
+                <option value="Donasi Kesejahteraan">Donasi Kesejahteraan</option>
+                <option value="Donasi Operasional">Donasi Operasional</option>
+                <option value="Donasi Pembangunan">Donasi Pembangunan</option>
+              </select>
+              <button type="button" style="background:#ffe1e0;padding:8px 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#3d060a;" onclick="exportDonasiCsv()">
+                <img src="assets/8da11.svg" width="12" height="12" alt="" />
+                <span>Ekspor Laporan (.CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrap">
+            <table class="data-table" id="table-donasi-admin">
+              <colgroup>
+                <col style="width:18%;" />
+                <col style="width:20%;" />
+                <col style="width:13%;" />
+                <col style="width:14%;" />
+                <col style="width:13%;" />
+                <col style="width:8%;" />
+                <col style="width:14%;" />
+              </colgroup>
+              <thead>
+                <tr style="background:#fff0ef;">
+                  <th>NO. RESI KUITANSI</th>
+                  <th>NAMA DONATUR</th>
+                  <th>TANGGAL &amp; WAKTU</th>
+                  <th>NOMINAL / RINCIAN</th>
+                  <th>KANAL PENERIMAAN</th>
+                  <th>VERIFIKASI</th>
+                  <th>AKSI DOKUMEN</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-donasi-admin"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer-bar" style="background:#ffffff;border-top:1px solid #ffe9e7;">
+            <span id="footer-info-donasi" style="font-size:12px;color:#5a413d;">Menampilkan 0 mutasi donasi</span>
+            <div style="display:flex;gap:6px;align-items:center;" id="donasi-pagination-bar"></div>
+          </div>
+        </div>
+
+        <!-- LOG KONFIRMASI DONASI BARANG -->
+        <div class="admin-table-card" style="margin-top:22px;">
+          <div class="table-card-header">
+            <div class="table-title-group">
+              <div class="table-title-row">
+                <h2>Log Konfirmasi Donasi Barang</h2>
+              </div>
+              <p class="table-subtitle">Daftar paket donasi barang yang dikonfirmasi oleh donatur beserta bukti resi dan foto kiriman.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive-wrap">
+            <table class="data-table" id="table-donasi-barang-admin">
+              <colgroup>
+                <col style="width:16%;" />
+                <col style="width:20%;" />
+                <col style="width:24%;" />
+                <col style="width:14%;" />
+                <col style="width:12%;" />
+                <col style="width:14%;" />
+              </colgroup>
+              <thead>
+                <tr style="background:#fff0ef;">
+                  <th>NO. RESI</th>
+                  <th>NAMA PENGIRIM</th>
+                  <th>JENIS BARANG</th>
+                  <th>TANGGAL</th>
+                  <th>BUKTI FOTO</th>
+                  <th>VERIFIKASI</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-donasi-barang-admin"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODUL ADMIN 5: BERITA & GALERI FOTO HOMEPAGE
+           ================================================================= -->
+      <section id="admin-konten" class="admin-module">
+        <div class="donasi-admin-hero">
+          <div>
+            <h1>Berita &amp; Galeri Foto Homepage</h1>
+            <p>Unggah foto kegiatan panti dan kelola berita terbaru yang tampil langsung di halaman utama website publik Panti Asuhan Maranatha.</p>
+          </div>
+        </div>
+
+        <div class="admin-konten-grid">
+          <!-- KARTU UPLOAD FOTO -->
+          <div class="admin-table-card" style="padding:24px;">
+            <div style="margin-bottom:16px;">
+              <h2 style="font-size:18px;color:#1f1a1c;margin-bottom:4px;">Tambah Foto Kegiatan</h2>
+              <p style="font-size:12px;color:#58413f;">Format JPG, PNG, WEBP, atau GIF (maks. 5 MB). Foto akan langsung tampil di Galeri Homepage.</p>
+            </div>
+            <form onsubmit="submitFotoUpload(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="admin-field">
+                <label for="foto-file">Pilih File Foto</label>
+                <input id="foto-file" type="file" accept="image/*" onchange="previewSelectedFoto(event)" required />
+              </div>
+              <div id="foto-preview-wrap" class="foto-preview-box" style="display:none;">
+                <img id="foto-preview-img" src="" alt="Preview Foto" />
+              </div>
+              <div class="form-grid-2">
+                <div class="admin-field">
+                  <label for="foto-judul">Judul / Keterangan Foto</label>
+                  <input id="foto-judul" type="text" required placeholder="Contoh: Kegiatan Belajar Bersama Sore" />
+                </div>
+                <div class="admin-field">
+                  <label for="foto-kategori">Kategori</label>
+                  <select id="foto-kategori">
+                    <option value="Kegiatan Anak">Kegiatan Anak</option>
+                    <option value="Pendidikan">Pendidikan</option>
+                    <option value="Kesehatan">Kesehatan</option>
+                    <option value="Asrama & Fasilitas">Asrama &amp; Fasilitas</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="submit" id="btn-upload-foto" class="btn-maroon-sm">+ Upload Foto ke Homepage</button>
+              </div>
+            </form>
+
+            <div style="margin-top:22px;padding-top:18px;border-top:1px solid #f6ebee;">
+              <h3 style="font-size:14px;color:#3d060a;margin-bottom:12px;">Galeri Foto Terpasang (<span id="admin-galeri-count">0</span>)</h3>
+              <div id="admin-galeri-grid" class="admin-gallery-grid"></div>
+            </div>
+          </div>
+
+          <!-- KARTU TAMBAH & KELOLA BERITA -->
+          <div class="admin-table-card" style="padding:24px;">
+            <div style="margin-bottom:16px;">
+              <h2 id="berita-form-title" style="font-size:18px;color:#1f1a1c;margin-bottom:4px;">Tambah Berita Homepage</h2>
+              <p style="font-size:12px;color:#58413f;">Berita yang dipublikasikan akan muncul di bagian Kabar &amp; Kegiatan pada halaman utama.</p>
+            </div>
+            <form onsubmit="submitBeritaForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <input type="hidden" id="berita-edit-id" value="" />
+              <div class="form-grid-2">
+                <div class="admin-field">
+                  <label for="berita-kategori">Kategori Berita</label>
+                  <select id="berita-kategori">
+                    <option value="KESEHATAN & PEMBINAAN">KESEHATAN &amp; PEMBINAAN</option>
+                    <option value="KEGIATAN ANAK">KEGIATAN ANAK</option>
+                    <option value="PENDIDIKAN & PRESTASI">PENDIDIKAN &amp; PRESTASI</option>
+                    <option value="PENGUMUMAN PANTI">PENGUMUMAN PANTI</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="berita-tanggal">Tanggal Publikasi</label>
+                  <input id="berita-tanggal" type="text" required value="26 Nov 2026" placeholder="Contoh: 26 Nov 2026" />
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="berita-judul">Judul Berita</label>
+                <input id="berita-judul" type="text" required placeholder="Contoh: Perayaan Hari Anak Nasional di Panti Asuhan Maranatha" />
+              </div>
+              <div class="admin-field">
+                <label for="berita-foto-select">Lampirkan Foto dari Galeri (Opsional)</label>
+                <select id="berita-foto-select">
+                  <option value="">Tanpa Foto Lampiran</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="berita-ringkasan">Isi / Ringkasan Berita</label>
+                <textarea id="berita-ringkasan" rows="4" required placeholder="Tuliskan ringkasan kegiatan atau berita yang ingin ditampilkan di homepage..."></textarea>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:10px;">
+                <button type="button" class="btn-batal-outline" onclick="resetBeritaForm()">Reset</button>
+                <button type="submit" class="btn-maroon-sm">Simpan &amp; Tayangkan Berita</button>
+              </div>
+            </form>
+
+            <div style="margin-top:22px;padding-top:18px;border-top:1px solid #f6ebee;">
+              <h3 style="font-size:14px;color:#3d060a;margin-bottom:12px;">Daftar Berita di Homepage (<span id="admin-berita-count">0</span>)</h3>
+              <div id="admin-berita-list" class="admin-berita-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALS: KUITANSI, CATAT DONASI MANUAL, PENGELUARAN, KELOLA AKUN
+       ===================================================================== -->
+  <div id="modal-kuitansi" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-kuitansi')">
+    <div class="modal-box kuitansi-modal-box">
+      <div class="modal-header no-print">
+        <h3>Pratinjau Kuitansi Resmi</h3>
+        <button type="button" onclick="closeModal('modal-kuitansi')" style="font-size:18px;font-weight:700;color:#58413f;">✕</button>
+      </div>
+      <div id="kuitansi-body"></div>
+      <div class="no-print" style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-batal-outline" onclick="closeModal('modal-kuitansi')">Tutup</button>
+        <button type="button" class="btn-simpan-resmi" onclick="window.print()">Cetak Kuitansi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-donasi-manual" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-donasi-manual')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Catat Donasi Masuk (Manual)</h3>
+        <button type="button" onclick="closeModal('modal-donasi-manual')" style="font-size:18px;font-weight:700;color:#58413f;">✕</button>
+      </div>
+      <form onsubmit="submitDonasiManual(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="admin-field">
+          <label for="manual-donatur">Nama Donatur</label>
+          <input id="manual-donatur" type="text" required placeholder="Nama donatur / instansi..." />
+        </div>
+        <div class="form-grid-2">
+          <div class="admin-field">
+            <label for="manual-akad">Program Donasi</label>
+            <select id="manual-akad">
+              <option value="Donasi Pendidikan">Donasi Pendidikan</option>
+              <option value="Donasi Kesejahteraan">Donasi Kesejahteraan</option>
+              <option value="Donasi Operasional">Donasi Operasional</option>
+              <option value="Donasi Pembangunan">Donasi Pembangunan</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="manual-kanal">Kanal Penerimaan</label>
+            <select id="manual-kanal">
+              <option value="Tunai Kantor">Tunai Kantor</option>
+              <option value="Transfer BNI">Transfer BNI</option>
+              <option value="Transfer Mandiri">Transfer Mandiri</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="manual-nominal">Nominal (Rp)</label>
+          <input id="manual-nominal" type="number" min="10000" step="5000" required placeholder="1000000" />
+        </div>
+        <div class="admin-field">
+          <label for="manual-pesan">Keterangan / Pesan</label>
+          <input id="manual-pesan" type="text" placeholder="Catatan penerimaan..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="btn-batal-outline" onclick="closeModal('modal-donasi-manual')">Batal</button>
+          <button type="submit" class="btn-simpan-resmi">Simpan ke Database</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-pengeluaran" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-pengeluaran')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Catat Realisasi Pengeluaran</h3>
+        <button type="button" onclick="closeModal('modal-pengeluaran')" style="font-size:18px;font-weight:700;color:#58413f;">✕</button>
+      </div>
+      <form onsubmit="submitPengeluaran(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="admin-field">
+          <label for="keluar-ket">Keterangan Pengeluaran</label>
+          <input id="keluar-ket" type="text" required placeholder="Contoh: Pembelian seragam & alat tulis anak asuh" />
+        </div>
+        <div class="form-grid-2">
+          <div class="admin-field">
+            <label for="keluar-nominal">Nominal (Rp)</label>
+            <input id="keluar-nominal" type="number" min="1000" required placeholder="500000" />
+          </div>
+          <div class="admin-field">
+            <label for="keluar-tgl">Tanggal</label>
+            <input id="keluar-tgl" type="date" value="2026-03-14" required />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="btn-batal-outline" onclick="closeModal('modal-pengeluaran')">Batal</button>
+          <button type="submit" class="btn-simpan-resmi">Simpan Pengeluaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-akun" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-akun')">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-header">
+        <h3>Manajemen Akun Pengurus (Database Users)</h3>
+        <button type="button" onclick="closeModal('modal-akun')" style="font-size:18px;font-weight:700;color:#58413f;">✕</button>
+      </div>
+      <div id="modal-akun-list" style="display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;margin-bottom:16px;"></div>
+      <form onsubmit="submitTambahAkunAdmin(event)" style="border-top:1px solid #f0ede4;padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+        <strong style="font-size:13px;color:#570006;">Tambah Akun Pengurus Baru</strong>
+        <div class="form-grid-2">
+          <div class="admin-field">
+            <label for="adm-reg-name">Nama Lengkap</label>
+            <input id="adm-reg-name" type="text" required placeholder="Nama pengurus..." />
+          </div>
+          <div class="admin-field">
+            <label for="adm-reg-role">Jabatan</label>
+            <input id="adm-reg-role" type="text" required placeholder="Staf Administrasi" />
+          </div>
+          <div class="admin-field">
+            <label for="adm-reg-user">Username</label>
+            <input id="adm-reg-user" type="text" required placeholder="username" />
+          </div>
+          <div class="admin-field">
+            <label for="adm-reg-email">Email</label>
+            <input id="adm-reg-email" type="email" required placeholder="email@maranatha.or.id" />
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="adm-reg-pass">Password</label>
+          <input id="adm-reg-pass" type="password" minlength="6" required placeholder="Minimal 6 karakter" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-batal-outline" onclick="closeModal('modal-akun')">Tutup</button>
+          <button type="submit" class="btn-simpan-resmi">Buat Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL KONFIRMASI HAPUS DATA ANAK ASUH
+       ================================================================= -->
+  <div id="modal-confirm-delete" class="modal-backdrop" onclick="if(event.target===this) closeConfirmDeleteModal()">
+    <div class="modal-box confirm-delete-box">
+      <h3 style="margin-bottom:10px;color:#7a1215;font-size:18px;">Konfirmasi Hapus Data Anak</h3>
+      <p id="confirm-delete-message" style="font-size:13px;line-height:20px;color:#4a3533;margin-bottom:22px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-batal-outline" onclick="closeConfirmDeleteModal()">Batal</button>
+        <button type="button" id="btn-confirm-delete-anak" class="btn-danger-solid" onclick="confirmDeleteAnakAction()">Ya, Hapus Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL KONFIRMASI KOSONGKAN SALDO KAS
+       ================================================================= -->
+  <div id="modal-reset-saldo" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-reset-saldo')">
+    <div class="modal-box confirm-delete-box">
+      <h3 style="margin-bottom:10px;color:#7a1215;font-size:18px;">Konfirmasi Kosongkan Saldo Kas</h3>
+      <p style="font-size:13px;line-height:20px;color:#4a3533;margin-bottom:22px;">
+        Apakah Anda yakin ingin mengosongkan seluruh data Saldo Kas? Tindakan ini akan menghapus seluruh catatan donasi dana dan realisasi pengeluaran sehingga Saldo Kas kembali menjadi <strong>Rp 0</strong>.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-batal-outline" onclick="closeModal('modal-reset-saldo')">Batal</button>
+        <button type="button" id="btn-confirm-reset-saldo" class="btn-danger-solid" onclick="confirmResetSaldoKas()">Ya, Kosongkan Saldo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js?v=20261203b"></script>
+  <script src="script.js?v=20261203b"></script>
+</body>
+</html>

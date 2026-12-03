@@ -1,0 +1,14 @@
+# Environment & Rahasia
+.env
+
+# Database lokal & file upload pengguna
+database/*.sqlite
+database/*.sqlite-journal
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
